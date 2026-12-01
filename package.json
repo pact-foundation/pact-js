@@ -121,9 +121,9 @@
     "stack-utils": "^2.0.6"
   },
   "devDependencies": {
-    "@babel/cli": "8.1.0",
-    "@babel/core": "8.1.2",
-    "@babel/preset-env": "8.0.7",
+    "@babel/cli": "8.1.4",
+    "@babel/core": "8.1.4",
+    "@babel/preset-env": "8.1.4",
     "@biomejs/biome": "2.4.16",
     "@tsconfig/node22": "22.0.7",
     "@types/express": "5.0.6",
