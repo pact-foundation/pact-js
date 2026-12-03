@@ -1,5 +1,6 @@
 import type { ConsumerPact } from '@pact-foundation/pact-core';
 import { vi } from 'vitest';
+import type { JsonMap } from '../common/jsonTypes';
 import { PactV3 } from './pact';
 
 describe('PactV3', () => {
@@ -108,6 +109,38 @@ describe('PactV3', () => {
           p.executeTest(async () => Promise.resolve()),
         ).rejects.toThrow('Failed to start mock server');
       });
+    });
+  });
+
+  describe('#given', () => {
+    it('accepts valid JSON provider state parameters', () => {
+      const p = new PactV3({ consumer: 'A', provider: 'B' });
+      expect(() =>
+        p.given('state', { id: 1, nested: { active: true } }),
+      ).not.toThrow();
+    });
+
+    it('throws when provider state parameters contain undefined values', () => {
+      const p = new PactV3({ consumer: 'A', provider: 'B' });
+      expect(() =>
+        p.given('state', {
+          id: 1,
+          optional: undefined,
+        } as unknown as JsonMap),
+      ).toThrow(
+        'Invalid provider state parameter received. Parameters must not contain undefined values.',
+      );
+    });
+
+    it('throws when nested array provider state parameters contain undefined', () => {
+      const p = new PactV3({ consumer: 'A', provider: 'B' });
+      expect(() =>
+        p.given('state', {
+          items: [1, undefined],
+        } as unknown as JsonMap),
+      ).toThrow(
+        'Invalid provider state parameter received. Parameters must not contain undefined values.',
+      );
     });
   });
 });
