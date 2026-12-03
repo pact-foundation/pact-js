@@ -1,6 +1,4 @@
 import type { ASTNode } from 'graphql';
-import { isUndefined } from 'lodash';
-import { reject } from 'ramda';
 
 import { ConfigurationError } from '../../common/graphQL/configurationError';
 import {
@@ -145,11 +143,13 @@ export class GraphQLPactV3 extends PactV3 {
     this.req.method ||= 'POST';
     this.req = {
       ...this.req,
-      body: reject(isUndefined, {
-        operationName: this.operation,
-        query: regex(escapeGraphQlQuery(this.query), this.query),
-        variables: this.variables,
-      }),
+      body: Object.fromEntries(
+        Object.entries({
+          operationName: this.operation,
+          query: regex(escapeGraphQlQuery(this.query), this.query),
+          variables: this.variables,
+        }).filter(([, v]) => v !== undefined),
+      ),
       headers: {
         'Content-Type': this.req.contentType,
       },
