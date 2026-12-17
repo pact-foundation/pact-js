@@ -642,6 +642,11 @@ export const isStatusCodeMatcher = (
 ): status is StatusCodeMatcher<number> =>
   isMatcher(status) && status['pact:matcher:type'] === 'statusCode';
 
+const isArrayContainsMatcher = (x: unknown): x is ArrayContainsMatcher =>
+  x != null &&
+  (x as ArrayContainsMatcher)['pact:matcher:type'] === 'arrayContains' &&
+  Array.isArray((x as ArrayContainsMatcher).variants);
+
 /**
  * Recurse the object removing any underlying matching guff, returning the raw
  * example content.
@@ -649,6 +654,11 @@ export const isStatusCodeMatcher = (
 export function reify<T extends AnyJson = AnyJson>(input: unknown): T {
   if (isMatcher(input)) {
     return reify<T>(input.value);
+  }
+
+  // arrayContaining has no "value": its example is the list of variants
+  if (isArrayContainsMatcher(input)) {
+    return input.variants.map(reify) as unknown as T;
   }
 
   if (Array.isArray(input)) {
