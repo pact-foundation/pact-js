@@ -2,7 +2,6 @@ import type {
   ConsumerPact,
   AsynchronousMessage as PactCoreAsynchronousMessage,
 } from '@pact-foundation/pact-core';
-import { forEachObjIndexed, isEmpty } from 'ramda';
 import type { AnyJson, JsonMap } from '../../common/jsonTypes';
 import logger from '../../common/logger';
 import { convertRulesToFFI, validateRules } from '../../common/matchingRules';
@@ -14,6 +13,7 @@ import {
 } from '../../v3/display';
 import type { Rules } from '../../v3/types';
 import type { PactV4Options } from '../http/types';
+import { isEmpty } from './isEmpty';
 import type {
   AsynchronousMessage,
   Comment,
@@ -205,9 +205,9 @@ export class AsynchronousMessageBuilder
       );
     }
 
-    forEachObjIndexed((v, k) => {
+    for (const [k, v] of Object.entries(metadata ?? {})) {
       this.message.interaction.withMetadata(`${k}`, JSON.stringify(v));
-    }, metadata);
+    }
 
     return this;
   }

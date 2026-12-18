@@ -1,4 +1,3 @@
-import { isNil, pickBy } from 'ramda';
 import RandExp from 'randexp';
 import type { AnyJson, JsonMap } from '../common/jsonTypes';
 import {
@@ -26,8 +25,15 @@ import type {
   V3RegexMatcher,
 } from './types';
 
-export * from './types';
 export * from '../common/matcherFormats';
+export * from './types';
+
+const omitNilProperties = <T extends object>(obj: T): T =>
+  Object.fromEntries(
+    Object.entries(obj).filter(
+      ([, value]) => value !== null && value !== undefined,
+    ),
+  ) as T;
 
 export function isMatcher(x: unknown): x is Matcher<unknown> {
   return (
@@ -430,7 +436,7 @@ export function datetime(format: string, example: string): DateTimeMatcher {
     throw new Error(`you must provide an example datetime`);
   }
 
-  return pickBy((v) => !isNil(v), {
+  return omitNilProperties({
     'pact:generator:type': example ? undefined : 'DateTime',
     'pact:matcher:type': 'timestamp',
     format,
@@ -459,7 +465,7 @@ export function time(format: string, example: string): DateTimeMatcher {
   if (!example) {
     throw new Error(`you must provide an example time`);
   }
-  return pickBy((v) => !isNil(v), {
+  return omitNilProperties({
     'pact:generator:type': example ? undefined : 'Time',
     'pact:matcher:type': 'time',
     format,
@@ -476,7 +482,7 @@ export function date(format: string, example: string): DateTimeMatcher {
   if (!example) {
     throw new Error(`you must provide an example date`);
   }
-  return pickBy((v) => !isNil(v), {
+  return omitNilProperties({
     format,
     'pact:generator:type': example ? undefined : 'Date',
     'pact:matcher:type': 'date',

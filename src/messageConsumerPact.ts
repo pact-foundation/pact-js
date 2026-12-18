@@ -8,7 +8,6 @@ import serviceFactory, {
   makeConsumerAsyncMessagePact,
 } from '@pact-foundation/pact-core';
 import { isEmpty } from 'lodash';
-import { forEachObjIndexed } from 'ramda';
 import { version as pactPackageVersion } from '../package.json';
 import type { AnyJson } from './common/jsonTypes';
 import logger, { setLogLevel } from './common/logger';
@@ -168,9 +167,9 @@ export class MessageConsumerPact {
       );
     }
 
-    forEachObjIndexed((v, k) => {
+    for (const [k, v] of Object.entries(metadata)) {
       this.message.withMetadata(`${k}`, JSON.stringify(v));
-    }, metadata);
+    }
 
     return this;
   }

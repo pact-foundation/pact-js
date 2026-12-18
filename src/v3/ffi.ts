@@ -1,8 +1,7 @@
 import type { ConsumerInteraction } from '@pact-foundation/pact-core';
-import { forEachObjIndexed } from 'ramda';
+import { convertStatusMatcherToFFI } from '../common/matchingRules';
 import * as MatchersV3 from './matchers';
 import type { Matcher, TemplateHeaders, V3Request, V3Response } from './types';
-import { convertStatusMatcherToFFI } from '../common/matchingRules';
 
 type TemplateHeaderArrayValue = string[] | Matcher<string>[];
 
@@ -14,7 +13,7 @@ export const setRequestDetails = (
     req.method,
     MatchersV3.matcherValueOrString(req.path),
   );
-  forEachObjIndexed((v, k) => {
+  for (const [k, v] of Object.entries(req.headers ?? {})) {
     if (Array.isArray(v)) {
       (v as TemplateHeaderArrayValue).forEach((header, index) => {
         interaction.withRequestHeader(
@@ -26,9 +25,9 @@ export const setRequestDetails = (
     } else {
       interaction.withRequestHeader(k, 0, MatchersV3.matcherValueOrString(v));
     }
-  }, req.headers);
+  }
 
-  forEachObjIndexed((v, k) => {
+  for (const [k, v] of Object.entries(req.query ?? {})) {
     if (Array.isArray(v)) {
       (v as unknown[]).forEach((vv, i) => {
         interaction.withQuery(k, i, MatchersV3.matcherValueOrString(vv));
@@ -36,7 +35,7 @@ export const setRequestDetails = (
     } else {
       interaction.withQuery(k, 0, MatchersV3.matcherValueOrString(v));
     }
-  }, req.query);
+  }
 };
 
 export const setResponseDetails = (
@@ -51,7 +50,7 @@ export const setResponseDetails = (
     );
   }
 
-  forEachObjIndexed((v, k) => {
+  for (const [k, v] of Object.entries(res.headers ?? {})) {
     if (Array.isArray(v)) {
       (v as TemplateHeaderArrayValue).forEach((header, index) => {
         interaction.withResponseHeader(
@@ -63,7 +62,7 @@ export const setResponseDetails = (
     } else {
       interaction.withResponseHeader(k, 0, MatchersV3.matcherValueOrString(v));
     }
-  }, res.headers);
+  }
 };
 
 export const contentTypeFromHeaders = (
@@ -71,14 +70,14 @@ export const contentTypeFromHeaders = (
   defaultContentType: string,
 ): string => {
   let contentType: string | Matcher<string> = defaultContentType;
-  forEachObjIndexed((v, k) => {
+  for (const [k, v] of Object.entries(headers ?? {})) {
     if (`${k}`.toLowerCase() === 'content-type') {
       const headerValue = Array.isArray(v) ? v[0] : v;
       contentType = MatchersV3.isMatcher(headerValue)
         ? MatchersV3.matcherValueOrString(headerValue.value)
         : MatchersV3.matcherValueOrString(headerValue);
     }
-  }, headers || {});
+  }
 
   return contentType;
 };
