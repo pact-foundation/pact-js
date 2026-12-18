@@ -275,7 +275,9 @@ _NOTE: Using the `all` flag requires you to ensure you delete any tags associate
 
 Sometimes you may need to add things to the requests that can't be persisted in a pact file. Examples of these are authentication tokens with a small life span. e.g. an OAuth bearer token: `Authorization: Bearer 0b79bab50daca910b000d4f1a2b675d604257e42`.
 
-For these cases, we the ability to modify a request/response and modify the payload. The flag to achieve this is `requestFilter`.
+For these cases, you can modify the request or response and its payload with `requestFilter`.
+
+The verifier starts a small Express proxy between the Pact verifier and your provider. `requestFilter` is standard [Express middleware](https://expressjs.com/en/guide/using-middleware.html) registered with that proxy before the request is forwarded to `providerBaseUrl`. This means you can use the usual `req`, `res`, and `next` arguments, inspect or change request headers and body, and call `next()` to continue proxying the request. The lifecycle below shows where the request and response phases run relative to provider-state setup and verification hooks.
 
 **Example API with Authorization**
 
