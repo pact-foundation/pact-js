@@ -1,4 +1,4 @@
-import { isNil, pickBy, times } from 'ramda';
+import { isNil, pickBy } from 'ramda';
 import RandExp from 'randexp';
 import type { AnyJson, JsonMap } from '../common/jsonTypes';
 import {
@@ -127,7 +127,7 @@ export const eachLike = <T>(template: T, min = 1): MinLikeMatcher<T[]> => {
   return {
     min,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 
@@ -142,7 +142,7 @@ export const atLeastOneLike = <T>(
 ): MinLikeMatcher<T[]> => ({
   min: 1,
   'pact:matcher:type': 'type',
-  value: times(() => template, count),
+  value: Array.from({ length: count }, () => template),
 });
 
 /**
@@ -167,7 +167,7 @@ export const atLeastLike = <T>(
   return {
     min,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 
@@ -193,7 +193,7 @@ export const atMostLike = <T>(
   return {
     max,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 
@@ -229,7 +229,7 @@ export const constrainedArrayLike = <T>(
     min,
     max,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 

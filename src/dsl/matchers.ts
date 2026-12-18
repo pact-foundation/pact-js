@@ -5,7 +5,6 @@
  */
 
 import { isEmpty, isFunction, isNil, isUndefined } from 'lodash';
-import { times } from 'ramda';
 import type { AnyJson, JsonMap } from '../common/jsonTypes';
 import {
   EMAIL_FORMAT,
@@ -91,8 +90,8 @@ export function eachLike<T>(
   const min = !isEmpty(opts) && opts ? opts.min : 1;
 
   return {
-    value: times(() => template, min),
-    getValue: () => times(() => template, min),
+    value: Array.from({ length: min }, () => template),
+    getValue: () => Array.from({ length: min }, () => template),
     'pact:matcher:type': 'type',
     min,
   };
