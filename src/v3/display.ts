@@ -7,7 +7,6 @@ import type {
   PluginContentMismatch,
   RequestMismatch,
 } from '@pact-foundation/pact-core';
-import { flatten, join, map, toPairs } from 'ramda';
 
 // TODO: update Matching in the rust core to have a `type` property
 //       to avoid having to do this check!
@@ -41,21 +40,18 @@ const isPluginContentMismatch = (
 };
 
 export function displayQuery(query: Record<string, string[]>): string {
-  const pairs = toPairs(query);
-  const mapped = flatten(
-    map(([key, values]) => map((val) => `${key}=${val}`, values), pairs),
-  );
-  return join('&', mapped);
+  return Object.entries(query)
+    .flatMap(([key, values]) => values.map((val) => `${key}=${val}`))
+    .join('&');
 }
 
 function displayHeaders(
   headers: Record<string, string[]>,
   indent: string,
 ): string {
-  return join(
-    `\n${indent}`,
-    map(([k, v]) => `${k}: ${v}`, toPairs(headers)),
-  );
+  return Object.entries(headers)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join(`\n${indent}`);
 }
 
 export function displayRequest(request: RequestMismatch, indent = ''): string {

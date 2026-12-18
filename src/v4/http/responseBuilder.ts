@@ -1,5 +1,4 @@
 import type { ConsumerInteraction } from '@pact-foundation/pact-core';
-import { forEachObjIndexed } from 'ramda';
 import { convertRulesToFFI, validateRules } from '../../common/matchingRules';
 import type { Rules, TemplateHeaders } from '../../v3';
 import { matcherValueOrString } from '../../v3/matchers';
@@ -14,9 +13,9 @@ export class ResponseBuilder implements V4ResponseBuilder {
   }
 
   headers(headers: TemplateHeaders): V4ResponseBuilder {
-    forEachObjIndexed((v, k) => {
+    for (const [k, v] of Object.entries(headers)) {
       this.interaction.withResponseHeader(`${k}`, 0, matcherValueOrString(v));
-    }, headers);
+    }
 
     return this;
   }
