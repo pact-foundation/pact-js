@@ -119,7 +119,7 @@
     "@babel/cli": "8.1.8",
     "@babel/core": "8.1.9",
     "@babel/preset-env": "8.1.5",
-    "@biomejs/biome": "2.4.16",
+    "@biomejs/biome": "2.6.11",
     "@tsconfig/node22": "22.0.8",
     "@types/express": "5.0.6",
     "@types/http-proxy": "1.17.17",
