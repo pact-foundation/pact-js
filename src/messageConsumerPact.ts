@@ -7,7 +7,7 @@ import serviceFactory, {
   type ConsumerMessagePact,
   makeConsumerAsyncMessagePact,
 } from '@pact-foundation/pact-core';
-import { isEmpty } from 'lodash';
+import { isEmpty } from './common/utils';
 import { version as pactPackageVersion } from '../package.json';
 import type { AnyJson } from './common/jsonTypes';
 import logger, { setLogLevel } from './common/logger';

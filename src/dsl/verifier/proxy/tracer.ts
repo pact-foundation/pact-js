@@ -1,39 +1,24 @@
 import type express from 'express';
-import { type Dictionary, identity, pickBy, reduce } from 'lodash';
 
 import logger from '../../../common/logger';
 
+const filterTruthy = <T extends Record<string, unknown>>(obj: T) =>
+  Object.fromEntries(Object.entries(obj).filter(([, value]) => Boolean(value)));
+
 const removeEmptyResponseProperties = (body: string, res: express.Response) =>
-  pickBy(
-    {
-      body,
-      headers: reduce(
-        res.getHeaders(),
-        (
-          acc: Dictionary<string | number | string[] | undefined>,
-          val,
-          index,
-        ) => {
-          acc[index] = val;
-          return acc;
-        },
-        {},
-      ),
-      status: res.statusCode,
-    },
-    identity,
-  );
+  filterTruthy({
+    body,
+    headers: { ...res.getHeaders() },
+    status: res.statusCode,
+  });
 
 const removeEmptyRequestProperties = (req: express.Request) =>
-  pickBy(
-    {
-      body: req.body,
-      headers: req.headers,
-      method: req.method,
-      path: req.path,
-    },
-    identity,
-  );
+  filterTruthy({
+    body: req.body,
+    headers: req.headers,
+    method: req.method,
+    path: req.path,
+  });
 
 export const createResponseTracer =
   (): express.RequestHandler => (_, res, next) => {

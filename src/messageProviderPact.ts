@@ -9,7 +9,7 @@ import serviceFactory, {
 } from '@pact-foundation/pact-core';
 import express from 'express';
 import { encode as encodeBase64 } from 'js-base64';
-import { isEmpty, omit } from 'lodash';
+import { isEmpty, omitKeys } from './common/utils';
 import logger, { setLogLevel } from './common/logger';
 import type {
   MessageDescriptor,
@@ -99,12 +99,10 @@ export class MessageProviderPact {
   private runProviderVerification() {
     return (server: http.Server) => {
       const opts = {
-        ...omit(this.config, 'handlers'),
-        ...{
-          providerBaseUrl: `http://localhost:${
-            (server.address() as AddressInfo).port
-          }`,
-        },
+        ...omitKeys(this.config, 'handlers'),
+        providerBaseUrl: `http://localhost:${
+          (server.address() as AddressInfo).port
+        }`,
       } as VerifierOptions;
 
       return serviceFactory.verifyPacts(opts);
