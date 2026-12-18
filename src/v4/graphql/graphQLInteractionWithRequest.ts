@@ -3,8 +3,6 @@ import type {
   ConsumerPact,
 } from '@pact-foundation/pact-core';
 import type { ASTNode } from 'graphql';
-import { isUndefined } from 'lodash';
-import { reject } from 'ramda';
 
 import {
   escapeGraphQlQuery,
@@ -67,11 +65,13 @@ export class GraphQLInteractionWithRequest
 
     this.interaction.withRequestBody(
       JSON.stringify(
-        reject(isUndefined, {
-          operationName: this.graphQLRequest.operation,
-          query: regex(escapeGraphQlQuery(validatedQuery), validatedQuery),
-          variables: this.graphQLRequest.variables,
-        }),
+        Object.fromEntries(
+          Object.entries({
+            operationName: this.graphQLRequest.operation,
+            query: regex(escapeGraphQlQuery(validatedQuery), validatedQuery),
+            variables: this.graphQLRequest.variables,
+          }).filter(([, v]) => v !== undefined),
+        ),
       ),
       'application/json',
     );

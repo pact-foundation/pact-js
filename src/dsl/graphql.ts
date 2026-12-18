@@ -3,8 +3,7 @@
  *
  * @module GraphQL
  */
-import { extend, isNil, isUndefined } from 'lodash';
-import { reject } from 'ramda';
+import { extend, isNil } from 'lodash';
 import {
   escapeGraphQlQuery,
   type GraphQLVariables,
@@ -101,14 +100,16 @@ export class GraphQLInteraction extends Interaction {
 
     this.state.request = extend(
       {
-        body: reject(isUndefined, {
-          operationName: this.operation,
-          query: regex({
-            generate: this.query,
-            matcher: escapeGraphQlQuery(this.query),
-          }),
-          variables: this.variables,
-        }),
+        body: Object.fromEntries(
+          Object.entries({
+            operationName: this.operation,
+            query: regex({
+              generate: this.query,
+              matcher: escapeGraphQlQuery(this.query),
+            }),
+            variables: this.variables,
+          }).filter(([, v]) => v !== undefined),
+        ),
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
       },
