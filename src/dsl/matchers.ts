@@ -4,7 +4,7 @@
  * but are fixed, to prevent contract invalidation after each run of the consumer test.
  */
 
-import { isEmpty, isFunction, isNil, isUndefined } from 'lodash';
+import { isEmpty } from '../common/utils';
 import type { AnyJson, JsonMap } from '../common/jsonTypes';
 import {
   EMAIL_FORMAT,
@@ -75,13 +75,13 @@ export function eachLike<T>(
   template: T,
   opts?: { min: number },
 ): ArrayMatcher<T[]> {
-  if (isUndefined(template)) {
+  if (template === undefined) {
     throw new MatcherError(
       'Error creating a Pact eachLike. Please provide a content argument',
     );
   }
 
-  if (opts && (isNil(opts.min) || opts.min < 1)) {
+  if (opts && (opts.min == null || opts.min < 1)) {
     throw new MatcherError(
       'Error creating a Pact eachLike. Please provide opts.min that is > 0',
     );
@@ -102,7 +102,7 @@ export function eachLike<T>(
  * @param {any} value - the value to be somethingLike
  */
 export function somethingLike<T>(value: T): MatcherV2<T> {
-  if (isNil(value) || isFunction(value)) {
+  if (value == null || typeof value === 'function') {
     throw new MatcherError(
       'Error creating a Pact somethingLike Match. Value cannot be a function or undefined',
     );
@@ -131,7 +131,7 @@ export function term(opts: {
 }): RegexMatcher<string> {
   const { generate, matcher } = opts;
 
-  if (isNil(generate) || isNil(matcher)) {
+  if (generate == null || matcher == null) {
     throw new MatcherError(`Error creating a Pact Term.
       Please provide an object containing "generate" and "matcher" properties`);
   }
@@ -267,7 +267,7 @@ export function hexadecimal(hex?: string): MatcherV2<string> {
  * @param {float} float - a decimal value.
  */
 export function decimal(float?: number): MatcherV2<number> {
-  return somethingLike<number>(isNil(float) ? 13.01 : float);
+  return somethingLike<number>(float == null ? 13.01 : float);
 }
 
 /**
@@ -275,7 +275,7 @@ export function decimal(float?: number): MatcherV2<number> {
  * @param {integer} int - an int value.
  */
 export function integer(int?: number): MatcherV2<number> {
-  return somethingLike<number>(isNil(int) ? 13 : int);
+  return somethingLike<number>(int == null ? 13 : int);
 }
 
 /**

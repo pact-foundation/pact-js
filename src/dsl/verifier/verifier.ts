@@ -9,7 +9,7 @@ import url from 'node:url';
 import serviceFactory, {
   type VerifierOptions as PactCoreVerifierOptions,
 } from '@pact-foundation/pact-core';
-import { isEmpty, omit } from 'lodash';
+import { isEmpty, omitKeys } from '../../common/utils';
 import logger, { setLogLevel } from '../../common/logger';
 import { localAddresses } from '../../common/net';
 import ConfigurationError from '../../errors/configurationError';
@@ -155,7 +155,7 @@ export class Verifier {
       const { port } = server.address() as AddressInfo;
       const opts: PactCoreVerifierOptions = {
         providerStatesSetupUrl: `${this.address}:${port}${this.stateSetupPath}`,
-        ...omit(this.config, 'handlers', 'tlsClientOptions'),
+        ...omitKeys(this.config, 'handlers', 'tlsClientOptions'),
         providerBaseUrl: `${this.address}:${port}`,
         transports: (this.config.transports || []).concat([
           {

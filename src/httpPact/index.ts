@@ -6,7 +6,7 @@ import serviceFactory, {
   makeConsumerPact,
 } from '@pact-foundation/pact-core';
 import chalk from 'chalk';
-import { isEmpty } from 'lodash';
+import { isEmpty } from '../common/utils';
 import { version as pactPackageVersion } from '../../package.json';
 import logger, { setLogLevel } from '../common/logger';
 import { freePort, isPortAvailable } from '../common/net';

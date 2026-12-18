@@ -3,7 +3,6 @@
  *
  * @module GraphQL
  */
-import { extend, isNil } from 'lodash';
 import {
   escapeGraphQlQuery,
   type GraphQLVariables,
@@ -89,16 +88,16 @@ export class GraphQLInteraction extends Interaction {
   public json(): InteractionStateComplete {
     super.json();
 
-    if (isNil(this.query)) {
+    if (this.query == null) {
       throw new ConfigurationError('You must provide a GraphQL query.');
     }
-    if (isNil(this.state.description)) {
+    if (this.state.description == null) {
       throw new GraphQLQueryError(
         'You must provide a description for the query.',
       );
     }
 
-    this.state.request = extend(
+    this.state.request = Object.assign(
       {
         body: Object.fromEntries(
           Object.entries({
@@ -120,7 +119,7 @@ export class GraphQLInteraction extends Interaction {
   }
 
   private queryOrMutation(query: string, type: string): this {
-    if (isNil(query)) {
+    if (query == null) {
       throw new ConfigurationError(`You must provide a GraphQL ${type}.`);
     }
 
