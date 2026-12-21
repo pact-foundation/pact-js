@@ -125,9 +125,9 @@ export class MessageProviderPact {
 
         .then((messageFromHandler) => {
           if (hasMetadata(messageFromHandler)) {
-            const metadata = encodeBase64(
+            const metadata = Buffer.from(
               JSON.stringify(messageFromHandler.__pactMessageMetadata),
-            );
+            ).toString('base64');
             res.header('Pact-Message-Metadata', metadata);
             res.header('PACT_MESSAGE_METADATA', metadata);
 

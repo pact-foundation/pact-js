@@ -111,14 +111,13 @@
     "graphql-tag": "^2.12.6",
     "http-proxy": "^1.18.1",
     "https-proxy-agent": "^7.0.6",
-    "js-base64": "^3.7.8",
     "randexp": "^0.7.0",
     "router": "^2.2.0",
     "stack-utils": "^2.0.6"
   },
   "devDependencies": {
-    "@babel/cli": "8.1.7",
-    "@babel/core": "8.1.7",
+    "@babel/cli": "8.1.8",
+    "@babel/core": "8.1.8",
     "@babel/preset-env": "8.1.5",
     "@biomejs/biome": "2.4.16",
     "@tsconfig/node22": "22.0.8",
