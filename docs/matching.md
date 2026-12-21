@@ -235,6 +235,49 @@ const animalBodyExpectation = {
 | `eachValueMatches`     | example: object, rules: Matcher[]                  | Object where the _values_ must match the supplied matching rules and keys are ignored.                                                                                                                                                                                                                                                  |
 | `fromProviderState`    | expression: string, exampleValue: string           | Sets a type matcher and a provider state generator. See the section below.                                                                                                                                                                                                                                                              |
 
+#### Getting example data with reify
+
+Use `MatchersV3.reify` to turn a matcher template into plain JSON data. It replaces each matcher with its example, including matchers nested in objects and arrays. `MatchersV3` is also exported as `Matchers`. The old name for `reify`, `extractPayload`, is still available as an alias.
+
+```javascript
+const assert = require('node:assert/strict');
+const { MatchersV3 } = require('@pact-foundation/pact');
+const { like, eachLike, nullValue, regex, reify } = MatchersV3;
+
+const body = {
+  some: like('data'),
+  more: 'strings',
+  an: ['array'],
+  another: eachLike('this'),
+  null: nullValue(),
+  someObject: {
+    withData: like(true),
+    withTerm: regex('this|that', 'this'),
+    withNumber: 1,
+    withAnotherNumber: like(2),
+  },
+};
+
+const example = reify(body);
+assert.deepEqual(example, {
+  some: 'data',
+  more: 'strings',
+  an: ['array'],
+  another: ['this'],
+  null: null,
+  someObject: {
+    withData: true,
+    withTerm: 'this',
+    withNumber: 1,
+    withAnotherNumber: 2,
+  },
+});
+```
+
+`eachLike(template, min)` produces `min` elements. If you omit `min`, you get one element, as in `another` above. For `fromProviderState(expression, example)`, `reify` returns the example without resolving the expression or contacting the provider.
+
+Use `example` as the request body your consumer test sends or as the value you expect your code to produce. Pass the original `body` to the interaction so Pact writes the matching rules into the pact.
+
 #### Array contains matcher
 
 The array contains matcher function allows you to match the actual list against a list of required variants. These work

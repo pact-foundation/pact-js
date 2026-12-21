@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [17.1.5](https://github.com/pact-foundation/pact-js/compare/v17.1.4...v17.1.5) (2026-12-18)
+
+### Fixes and Improvements
+
+* **deps-dev:** bump follow-redirects in /examples/graphql ([#2049](https://github.com/pact-foundation/pact-js/issues/2049)) ([44026c4](https://github.com/pact-foundation/pact-js/commit/44026c49d2556ff70018128f10307056a70f9232))
+* **deps-dev:** bump follow-redirects in /examples/http ([1d68962](https://github.com/pact-foundation/pact-js/commit/1d68962cc5f271b45b04b35d2f1751b4571b75fc))
+* **deps-dev:** bump follow-redirects in /examples/matchers ([#2044](https://github.com/pact-foundation/pact-js/issues/2044)) ([48491a7](https://github.com/pact-foundation/pact-js/commit/48491a7a7f68599f464f87e06aa0cd42d343a21d))
+* **deps-dev:** bump follow-redirects in /examples/plugins ([1edfb10](https://github.com/pact-foundation/pact-js/commit/1edfb10ee65c5cb12899ff65945084edcf995b75))
+* **deps-dev:** bump follow-redirects in /examples/provider-state ([9921f6c](https://github.com/pact-foundation/pact-js/commit/9921f6cfbb2d11d54d673748f01f43cc526bf4c1))
+* **deps-dev:** bump follow-redirects in /examples/xml ([656ca5e](https://github.com/pact-foundation/pact-js/commit/656ca5e1e0708eada90649b3fa070a0717f27d6b))
+* **deps-dev:** bump multer from 2.3.0 to 2.4.0 in /examples/multipart ([841e70b](https://github.com/pact-foundation/pact-js/commit/841e70b790bd4d3f808ca3896baa050ae127efff))
+* **deps-dev:** bump multer from 2.4.0 to 2.5.0 in /examples/multipart ([29a9c22](https://github.com/pact-foundation/pact-js/commit/29a9c229d1554dcf0099f3dee049b5f339cd57ba))
+* **deps-dev:** bump multer in /examples/multipart ([67dd1f5](https://github.com/pact-foundation/pact-js/commit/67dd1f57fbac27817fd743b158a9a80786254227))
+* **deps-dev:** bump proxy-addr from 2.0.7 to 2.0.8 in /examples/xml ([49467db](https://github.com/pact-foundation/pact-js/commit/49467db333e6146e45fac6d4cfb38281f70daaf8))
+* **deps-dev:** bump source-map-js from 1.2.1 to 1.2.2 in /examples/xml ([a9d6ec4](https://github.com/pact-foundation/pact-js/commit/a9d6ec45970edcd047bde3414615a3c74b8328bd))
+* **deps-dev:** bump vite from 7.3.2 to 7.3.7 in /examples/xml ([bcd1306](https://github.com/pact-foundation/pact-js/commit/bcd1306f10e76a9577d67953840c8e0933e0aa14))
+* **deps-dev:** bump vite from 7.3.6 to 7.3.7 in /examples/provider-state ([d7dcdf5](https://github.com/pact-foundation/pact-js/commit/d7dcdf59bf2f79a29dd40c1d797d4de1e1468f8c))
+* **deps-dev:** bump vite from 7.3.6 to 7.3.8 in /examples/matchers ([#2042](https://github.com/pact-foundation/pact-js/issues/2042)) ([b2eefac](https://github.com/pact-foundation/pact-js/commit/b2eefaccc64daa5a74d5be572817009b03ba7e7b))
+* **deps-dev:** bump vite from 7.3.6 to 7.3.8 in /examples/messages ([#2058](https://github.com/pact-foundation/pact-js/issues/2058)) ([de1c0b1](https://github.com/pact-foundation/pact-js/commit/de1c0b1abb5927c4beaed7e53adfd69c01297a6b))
+* **deps:** bump qs from 6.15.3 to 6.17.0 in /examples/http ([1a7371d](https://github.com/pact-foundation/pact-js/commit/1a7371df36074e6acf6e099735b2292f847707fa))
+* **deps:** update dependency randexp to ^0.6.0 ([#1983](https://github.com/pact-foundation/pact-js/issues/1983)) ([b04b96a](https://github.com/pact-foundation/pact-js/commit/b04b96abc2dea8f56e911c39187fd052a9d4c49e))
+* **deps:** update dependency randexp to ^0.7.0 ([#2064](https://github.com/pact-foundation/pact-js/issues/2064)) ([0babd57](https://github.com/pact-foundation/pact-js/commit/0babd579233dc17e856385db91aa09697ba78f12))
+* **matchers:** made reify return the example array for arrayContaining ([#2088](https://github.com/pact-foundation/pact-js/issues/2088)) ([7ca53f1](https://github.com/pact-foundation/pact-js/commit/7ca53f13c9cb36b238c79bfd300dc0f9e95edd4c))
+* **matchers:** tighten matcher format regexes and support RFC 1123 GMT ([#2029](https://github.com/pact-foundation/pact-js/issues/2029)) ([179dddc](https://github.com/pact-foundation/pact-js/commit/179dddc87f1efe8c0b073e017771d76d9ed368de))
+* remove scarf analytics ([b08719e](https://github.com/pact-foundation/pact-js/commit/b08719ebd8b8b15b89fb4b282770bf100bdf4573))
+* **verifier:** forward string bodies set by requestFilter ([9850ea5](https://github.com/pact-foundation/pact-js/commit/9850ea5e4313df63bba81c76fc943e4d79032cba))
+* **verifier:** preserve application/x-www-form-urlencoded request bodies in proxy ([d4cc088](https://github.com/pact-foundation/pact-js/commit/d4cc08823efe20592e7c97fae706fa31b024728c))
+* **verifier:** reject verification without a pact source ([#1993](https://github.com/pact-foundation/pact-js/issues/1993)) ([1069767](https://github.com/pact-foundation/pact-js/commit/1069767ce84aae9f56690671c22030502872f329))
+
 ## [17.1.4](https://github.com/pact-foundation/pact-js/compare/v17.1.3...v17.1.4) (2026-09-07)
 
 ### Fixes and Improvements

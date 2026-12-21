@@ -1,6 +1,4 @@
 import type { ConsumerInteraction } from '@pact-foundation/pact-core';
-
-import { forEachObjIndexed } from 'ramda';
 import logger from '../common/logger';
 import type {
   Headers,
@@ -23,11 +21,11 @@ export const contentTypeFromHeaders = (
   defaultContentType: string,
 ): string => {
   let contentType: string | MatcherV2<string> = defaultContentType;
-  forEachObjIndexed((v, k) => {
+  for (const [k, v] of Object.entries(headers ?? {})) {
     if (`${k}`.toLowerCase() === CONTENT_TYPE_HEADER) {
       contentType = matcherValueOrString(v);
     }
-  }, headers || {});
+  }
 
   return contentType;
 };
@@ -47,7 +45,11 @@ export const setQuery = (
   interaction: ConsumerInteraction,
   query?: Query,
 ): void => {
-  forEachObjIndexed((v, k) => {
+  if (typeof query !== 'object' || query === null) {
+    return;
+  }
+
+  for (const [k, v] of Object.entries(query)) {
     if (Array.isArray(v)) {
       (v as unknown[]).forEach((vv, i) => {
         interaction.withQuery(k, i, matcherValueOrString(vv));
@@ -55,7 +57,7 @@ export const setQuery = (
     } else {
       interaction.withQuery(k, 0, matcherValueOrString(v));
     }
-  }, query);
+  }
 };
 
 export const setBody = (

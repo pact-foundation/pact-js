@@ -1,6 +1,5 @@
 import https from 'node:https';
 import axios from 'axios';
-import { pathOr } from 'ramda';
 import logger from './logger';
 
 export enum HTTPMethods {
@@ -69,11 +68,8 @@ export class Request {
       const error = e instanceof Error ? e : new Error(String(e));
       logger.error(`error making http request: ${error.message}`);
       return Promise.reject(
-        pathOr(
+        (e as { response?: { data?: unknown } })?.response?.data ??
           error.message,
-          ['response', 'data'],
-          e as Record<string, unknown>,
-        ),
       );
     }
   }

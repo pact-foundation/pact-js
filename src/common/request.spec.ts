@@ -35,6 +35,18 @@ describe('Request', () => {
         nock(url).get('/').reply(400, error);
         await expect(request.send(HTTPMethods.GET, url)).rejects.toThrow(error);
       });
+
+      it('rejects with error.message when response data is unavailable', async () => {
+        nock(url).get('/').replyWithError('network failure');
+        await expect(request.send(HTTPMethods.GET, url)).rejects.toThrow(
+          'network failure',
+        );
+      });
+
+      it('preserves empty string response data instead of falling back', async () => {
+        nock(url).get('/').reply(400, '');
+        await expect(request.send(HTTPMethods.GET, url)).rejects.toBe('');
+      });
     });
     describe('Headers', () => {
       it('sends Pact headers are sent with every request', async () => {

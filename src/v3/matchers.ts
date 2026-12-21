@@ -1,4 +1,3 @@
-import { isNil, pickBy, times } from 'ramda';
 import RandExp from 'randexp';
 import type { AnyJson, JsonMap } from '../common/jsonTypes';
 import {
@@ -26,8 +25,15 @@ import type {
   V3RegexMatcher,
 } from './types';
 
-export * from './types';
 export * from '../common/matcherFormats';
+export * from './types';
+
+const omitNilProperties = <T extends object>(obj: T): T =>
+  Object.fromEntries(
+    Object.entries(obj).filter(
+      ([, value]) => value !== null && value !== undefined,
+    ),
+  ) as T;
 
 export function isMatcher(x: unknown): x is Matcher<unknown> {
   return (
@@ -127,7 +133,7 @@ export const eachLike = <T>(template: T, min = 1): MinLikeMatcher<T[]> => {
   return {
     min,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 
@@ -142,7 +148,7 @@ export const atLeastOneLike = <T>(
 ): MinLikeMatcher<T[]> => ({
   min: 1,
   'pact:matcher:type': 'type',
-  value: times(() => template, count),
+  value: Array.from({ length: count }, () => template),
 });
 
 /**
@@ -167,7 +173,7 @@ export const atLeastLike = <T>(
   return {
     min,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 
@@ -193,7 +199,7 @@ export const atMostLike = <T>(
   return {
     max,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 
@@ -229,7 +235,7 @@ export const constrainedArrayLike = <T>(
     min,
     max,
     'pact:matcher:type': 'type',
-    value: times(() => template, elements),
+    value: Array.from({ length: elements }, () => template),
   };
 };
 
@@ -430,7 +436,7 @@ export function datetime(format: string, example: string): DateTimeMatcher {
     throw new Error(`you must provide an example datetime`);
   }
 
-  return pickBy((v) => !isNil(v), {
+  return omitNilProperties({
     'pact:generator:type': example ? undefined : 'DateTime',
     'pact:matcher:type': 'timestamp',
     format,
@@ -459,7 +465,7 @@ export function time(format: string, example: string): DateTimeMatcher {
   if (!example) {
     throw new Error(`you must provide an example time`);
   }
-  return pickBy((v) => !isNil(v), {
+  return omitNilProperties({
     'pact:generator:type': example ? undefined : 'Time',
     'pact:matcher:type': 'time',
     format,
@@ -476,7 +482,7 @@ export function date(format: string, example: string): DateTimeMatcher {
   if (!example) {
     throw new Error(`you must provide an example date`);
   }
-  return pickBy((v) => !isNil(v), {
+  return omitNilProperties({
     format,
     'pact:generator:type': example ? undefined : 'Date',
     'pact:matcher:type': 'date',
@@ -642,6 +648,11 @@ export const isStatusCodeMatcher = (
 ): status is StatusCodeMatcher<number> =>
   isMatcher(status) && status['pact:matcher:type'] === 'statusCode';
 
+const isArrayContainsMatcher = (x: unknown): x is ArrayContainsMatcher =>
+  x != null &&
+  (x as ArrayContainsMatcher)['pact:matcher:type'] === 'arrayContains' &&
+  Array.isArray((x as ArrayContainsMatcher).variants);
+
 /**
  * Recurse the object removing any underlying matching guff, returning the raw
  * example content.
@@ -649,6 +660,11 @@ export const isStatusCodeMatcher = (
 export function reify<T extends AnyJson = AnyJson>(input: unknown): T {
   if (isMatcher(input)) {
     return reify<T>(input.value);
+  }
+
+  // arrayContaining has no "value": its example is the list of variants
+  if (isArrayContainsMatcher(input)) {
+    return input.variants.map(reify) as unknown as T;
   }
 
   if (Array.isArray(input)) {

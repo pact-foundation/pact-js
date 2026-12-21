@@ -1,9 +1,9 @@
+import { isDeepStrictEqual } from 'node:util';
 import {
   type ConsumerInteraction,
   type ConsumerPact,
   makeConsumerPact,
 } from '@pact-foundation/pact-core';
-import { equals } from 'ramda';
 
 import fs = require('node:fs');
 
@@ -87,7 +87,7 @@ export class PactV3 {
       // Check nested objects
       const jsonParsed = JSON.parse(json);
 
-      if (!equals(parameters, jsonParsed)) {
+      if (!isDeepStrictEqual(parameters, jsonParsed)) {
         throw new Error(
           `Invalid provider state parameter received. Parameters must not contain undefined values. Received: ${parameters}`,
         );

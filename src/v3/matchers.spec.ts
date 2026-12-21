@@ -834,6 +834,24 @@ describe('V3 Matchers', () => {
       });
     });
 
+    describe('when given an arrayContaining matcher', () => {
+      it('returns the variants as an array, without matching guff', () => {
+        const o = {
+          actions: MatchersV3.arrayContaining(
+            {
+              name: MatchersV3.string('update'),
+              method: 'PUT',
+            },
+            MatchersV3.like('delete'),
+          ),
+        };
+
+        expect(MatchersV3.reify(o)).toEqual({
+          actions: [{ name: 'update', method: 'PUT' }, 'delete'],
+        });
+      });
+    });
+
     describe('when given a matcher and field named "value"', () => {
       it('should not be isMatcher"', () => {
         const resultMatcher = MatchersV3.like({

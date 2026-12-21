@@ -1,5 +1,4 @@
 import type { ConsumerInteraction } from '@pact-foundation/pact-core';
-import { forEachObjIndexed } from 'ramda';
 import { convertRulesToFFI, validateRules } from '../../common/matchingRules';
 import type { Matcher, Rules, TemplateHeaders, TemplateQuery } from '../../v3';
 import { matcherValueOrString } from '../../v3/matchers';
@@ -11,7 +10,7 @@ export class RequestBuilder implements V4RequestBuilder {
   constructor(protected interaction: ConsumerInteraction) {}
 
   query(query: TemplateQuery): V4RequestBuilder {
-    forEachObjIndexed((v, k) => {
+    for (const [k, v] of Object.entries(query)) {
       if (Array.isArray(v)) {
         (v as unknown[]).forEach((vv, i) => {
           this.interaction.withQuery(k, i, matcherValueOrString(vv));
@@ -19,13 +18,13 @@ export class RequestBuilder implements V4RequestBuilder {
       } else {
         this.interaction.withQuery(k, 0, matcherValueOrString(v));
       }
-    }, query);
+    }
 
     return this;
   }
 
   headers(headers: TemplateHeaders): V4RequestBuilder {
-    forEachObjIndexed((v, k) => {
+    for (const [k, v] of Object.entries(headers)) {
       if (Array.isArray(v)) {
         (v as TemplateHeaderArrayValue).forEach(
           (header: string | Matcher<string>, index: number) => {
@@ -39,7 +38,7 @@ export class RequestBuilder implements V4RequestBuilder {
       } else {
         this.interaction.withRequestHeader(`${k}`, 0, matcherValueOrString(v));
       }
-    }, headers);
+    }
 
     return this;
   }

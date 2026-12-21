@@ -1,4 +1,3 @@
-import bodyParser from 'body-parser';
 import express from 'express';
 import logger from '../../../common/logger';
 import type {
@@ -149,8 +148,8 @@ export const setupMessageProxyApplication = (
 ): express.Express => {
   const app = express();
 
-  app.use(bodyParser.json());
-  app.use(bodyParser.urlencoded({ extended: true }));
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
   app.use((_, res, next) => {
     // TODO: this seems to override the metadata for content-type
     res.header('Content-Type', 'application/json; charset=utf-8');

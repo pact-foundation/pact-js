@@ -4,7 +4,6 @@
  */
 
 import { isNil, keys } from 'lodash';
-import { reject } from 'ramda';
 import { type HTTPMethod, HTTPMethods } from '../common/request';
 import ConfigurationError from '../errors/configurationError';
 import { type AnyTemplate, isMatcher, type MatcherV2 } from './matchers';
@@ -132,7 +131,9 @@ export class Interaction {
       throwIfQueryObjectInvalid(requestOpts.query);
     }
 
-    this.state.request = reject(isNil, requestOpts) as RequestOptions;
+    this.state.request = Object.fromEntries(
+      Object.entries(requestOpts).filter(([, value]) => !isNil(value)),
+    ) as RequestOptions;
 
     return this;
   }
@@ -153,11 +154,13 @@ export class Interaction {
       throw new ConfigurationError('You must provide a status code.');
     }
 
-    this.state.response = reject(isNil, {
-      body: responseOpts.body,
-      headers: responseOpts.headers || undefined,
-      status: responseOpts.status,
-    }) as unknown as ResponseOptions;
+    this.state.response = Object.fromEntries(
+      Object.entries({
+        body: responseOpts.body,
+        headers: responseOpts.headers || undefined,
+        status: responseOpts.status,
+      }).filter(([, value]) => !isNil(value)),
+    ) as unknown as ResponseOptions;
     return this;
   }
 
