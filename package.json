@@ -111,7 +111,6 @@
     "graphql-tag": "^2.12.6",
     "http-proxy": "^1.18.1",
     "https-proxy-agent": "^7.0.6",
-    "js-base64": "^3.7.8",
     "lodash": "^4.17.21",
     "randexp": "^0.7.0",
     "router": "^2.2.0",

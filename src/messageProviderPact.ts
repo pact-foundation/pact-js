@@ -8,7 +8,6 @@ import serviceFactory, {
   type VerifierOptions,
 } from '@pact-foundation/pact-core';
 import express from 'express';
-import { encode as encodeBase64 } from 'js-base64';
 import { isEmpty, omit } from 'lodash';
 import logger, { setLogLevel } from './common/logger';
 import type {
@@ -127,9 +126,9 @@ export class MessageProviderPact {
 
         .then((messageFromHandler) => {
           if (hasMetadata(messageFromHandler)) {
-            const metadata = encodeBase64(
+            const metadata = Buffer.from(
               JSON.stringify(messageFromHandler.__pactMessageMetadata),
-            );
+            ).toString('base64');
             res.header('Pact-Message-Metadata', metadata);
             res.header('PACT_MESSAGE_METADATA', metadata);
 
