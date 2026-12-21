@@ -111,7 +111,6 @@
     "graphql-tag": "^2.12.6",
     "http-proxy": "^1.18.1",
     "https-proxy-agent": "^7.0.6",
-    "lodash": "^4.17.21",
     "randexp": "^0.7.0",
     "router": "^2.2.0",
     "stack-utils": "^2.0.6"
@@ -124,7 +123,6 @@
     "@tsconfig/node22": "22.0.8",
     "@types/express": "5.0.6",
     "@types/http-proxy": "1.17.17",
-    "@types/lodash": "4.17.28",
     "@types/nock": "11.1.0",
     "@types/node": "26.6.12",
     "@types/stack-utils": "2.0.3",

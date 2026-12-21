@@ -1,6 +1,6 @@
 import type * as http from 'node:http';
 import querystring from 'node:querystring';
-import { cloneDeep, isEqual } from 'lodash';
+import { isDeepStrictEqual } from 'node:util';
 
 interface ReqBodyExtended extends http.IncomingMessage {
   body?: Buffer | string | Record<string, unknown>;
@@ -29,7 +29,7 @@ export const snapshotParsedUrlEncodedBody = (
   const entry = urlEncodedBodies.get(req);
   const body = (req as ReqBodyExtended).body;
   if (entry && body && typeof body === 'object') {
-    entry.parsedBody = cloneDeep(body);
+    entry.parsedBody = structuredClone(body);
   }
 };
 
@@ -102,7 +102,7 @@ export const parseBody = (req: ReqBodyExtended): Buffer => {
       if (
         recorded &&
         (recorded.parsedBody === undefined ||
-          isEqual(req.body, recorded.parsedBody))
+          isDeepStrictEqual(req.body, recorded.parsedBody))
       ) {
         bodyData = Buffer.from(recorded.rawBody);
       } else {

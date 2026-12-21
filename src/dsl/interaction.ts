@@ -3,7 +3,6 @@
  * @module Interaction
  */
 
-import { isNil, keys } from 'lodash';
 import { type HTTPMethod, HTTPMethods } from '../common/request';
 import ConfigurationError from '../errors/configurationError';
 import { type AnyTemplate, isMatcher, type MatcherV2 } from './matchers';
@@ -92,7 +91,7 @@ export class Interaction {
    * @returns {Interaction} interaction
    */
   public uponReceiving(description: string): this {
-    if (isNil(description)) {
+    if (description == null) {
       throw new ConfigurationError(
         'You must provide a description for the interaction.',
       );
@@ -113,17 +112,17 @@ export class Interaction {
    * @returns {Interaction} interaction
    */
   public withRequest(requestOpts: RequestOptions): this {
-    if (isNil(requestOpts.method)) {
+    if (requestOpts.method == null) {
       throw new ConfigurationError('You must provide an HTTP method.');
     }
 
-    if (keys(HTTPMethods).indexOf(requestOpts.method.toString()) < 0) {
+    if (Object.keys(HTTPMethods).indexOf(requestOpts.method.toString()) < 0) {
       throw new ConfigurationError(
-        `You must provide a valid HTTP method: ${keys(HTTPMethods).join(', ')}.`,
+        `You must provide a valid HTTP method: ${Object.keys(HTTPMethods).join(', ')}.`,
       );
     }
 
-    if (isNil(requestOpts.path)) {
+    if (requestOpts.path == null) {
       throw new ConfigurationError('You must provide a path.');
     }
 
@@ -132,7 +131,7 @@ export class Interaction {
     }
 
     this.state.request = Object.fromEntries(
-      Object.entries(requestOpts).filter(([, value]) => !isNil(value)),
+      Object.entries(requestOpts).filter(([, value]) => value != null),
     ) as RequestOptions;
 
     return this;
@@ -148,7 +147,7 @@ export class Interaction {
    */
   public willRespondWith(responseOpts: ResponseOptions): this {
     if (
-      isNil(responseOpts.status) ||
+      responseOpts.status == null ||
       responseOpts.status.toString().trim().length === 0
     ) {
       throw new ConfigurationError('You must provide a status code.');
@@ -159,7 +158,7 @@ export class Interaction {
         body: responseOpts.body,
         headers: responseOpts.headers || undefined,
         status: responseOpts.status,
-      }).filter(([, value]) => !isNil(value)),
+      }).filter(([, value]) => value != null),
     ) as unknown as ResponseOptions;
     return this;
   }
@@ -169,21 +168,21 @@ export class Interaction {
    * @returns {Object}
    */
   public json(): InteractionStateComplete {
-    if (isNil(this.state.description)) {
+    if (this.state.description == null) {
       throw new ConfigurationError(
         'You must provide a description for the Interaction',
       );
     }
     if (
-      isNil(this.state.request) ||
-      isNil(this.state?.request?.method) ||
-      isNil(this.state?.request?.path)
+      this.state.request == null ||
+      this.state?.request?.method == null ||
+      this.state?.request?.path == null
     ) {
       throw new ConfigurationError(
         'You must provide a request with at least a method and path for the Interaction',
       );
     }
-    if (isNil(this.state.response) || isNil(this.state?.response?.status)) {
+    if (this.state.response == null || this.state?.response?.status == null) {
       throw new ConfigurationError(
         'You must provide a response with a status for the Interaction',
       );
