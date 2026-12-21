@@ -8,7 +8,6 @@ import serviceFactory, {
   type VerifierOptions,
 } from '@pact-foundation/pact-core';
 import express from 'express';
-import { encode as encodeBase64 } from 'js-base64';
 import { isEmpty, omitKeys } from './common/utils';
 import logger, { setLogLevel } from './common/logger';
 import type {
