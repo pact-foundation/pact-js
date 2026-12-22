@@ -97,6 +97,20 @@ If we wanted to target the second failure, we can extract the description and st
 PACT_DESCRIPTION="A request for an animal with ID 1" PACT_PROVIDER_STATE="Has an animal with ID 1" npm t
 ```
 
+You can also choose interactions in code, with the `interactions` verifier option. Each value must match the description or provider state exactly, and several values mean "any of these". If you give both lists, an interaction must match both:
+
+```js
+new Verifier({
+  // ...
+  interactions: {
+    byDescription: ['A request for an animal with ID 1'],
+    byState: ['Has an animal with ID 1'],
+  },
+}).verifyProvider();
+```
+
+If any of the environment variables above are set, they are used and the `interactions` option is ignored.
+
 ## Usage with Jest
 
 TL;DR - consider the use of `jest-pact` package.

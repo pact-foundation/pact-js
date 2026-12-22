@@ -82,6 +82,7 @@ new Verifier(opts).verifyProvider().then(function () {
 | `enablePending`             | false     | boolean                                                                               | Enable the [pending pacts](https://docs.pact.io/pending) feature.                                                                                                                                  |
 | `timeout`                   | false     | number                                                                                | The duration in ms we should wait to confirm verification process was successful. Defaults to 30000.                                                                                               |
 | `logLevel`                  | false     | string                                                                                | not used, log level is set by [environment variable](#debugging-issues-with-pact-js-v3)                                                                                                            |
+| `interactions`              | false     | object                                                                                | Only verify matching interactions, e.g. `{ byDescription: ['a request for an animal'], byState: ['Has an animal'] }`. Values match exactly. See [troubleshooting](./troubleshooting.md).           |
 
 </details>
 
