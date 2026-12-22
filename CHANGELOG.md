@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [17.1.6](https://github.com/pact-foundation/pact-js/compare/v17.1.5...v17.1.6) (2026-12-22)
+
+### Fixes and Improvements
+
+* **deps:** update to pact-core 20.3.0 ([238475b](https://github.com/pact-foundation/pact-js/commit/238475be637b1e664d7a166050c0bc0e24965358))
+* **v4:** implement withCompleteRequest and withCompleteResponse for HTTP interactions ([#2027](https://github.com/pact-foundation/pact-js/issues/2027)) ([ee4d3af](https://github.com/pact-foundation/pact-js/commit/ee4d3af0fede029cd71d677814749680036feef1)), closes [#1224](https://github.com/pact-foundation/pact-js/issues/1224)
+
 ## [17.1.5](https://github.com/pact-foundation/pact-js/compare/v17.1.4...v17.1.5) (2026-12-18)
 
 ### Fixes and Improvements
