@@ -13,6 +13,9 @@ export class XmlBuilder {
   public build(callback: (doc: XmlElement) => void): string {
     callback(this.root);
 
-    return JSON.stringify(this);
+    // JSON.stringify turns a Map into {}, which would drop the element attributes
+    return JSON.stringify(this, (_key, value) =>
+      value instanceof Map ? Object.fromEntries(value) : value,
+    );
   }
 }
