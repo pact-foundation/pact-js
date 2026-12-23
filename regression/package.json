@@ -23,7 +23,6 @@
     "graphql-http": "1.23.3",
     "graphql-tag": "2.13.0",
     "node-fetch": "3.3.2",
-    "ramda": "0.32.0",
     "rimraf": "6.1.6",
     "superagent": "10.4.2",
     "typescript": "6.0.3",
