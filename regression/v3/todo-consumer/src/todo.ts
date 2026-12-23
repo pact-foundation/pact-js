@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import axios from 'axios';
 import eyes from 'eyes';
 import { XMLParser } from 'fast-xml-parser';
-import * as R from 'ramda';
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -23,8 +22,9 @@ export default {
         if (format.endsWith('xml')) {
           const result = parser.parse(response.data);
           console.dir(result, { depth: 10 });
-          console.log(R.path(['ns1:projects'], result));
-          return R.path(['ns1:projects'], result);
+          const projects = result?.['ns1:projects'];
+          console.log(projects);
+          return projects;
         }
         return response.data;
       })
