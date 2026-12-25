@@ -2,7 +2,7 @@ import type {
   ConsumerInteraction,
   ConsumerPact,
 } from '@pact-foundation/pact-core';
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
 import { InteractionWithRequest } from './interactionWithRequest';
 import { HTTPResponseStatusClass, matchStatus } from '../../v3/matchers';
 
@@ -11,7 +11,7 @@ describe('InteractionWithRequest', () => {
   let withResponseMatchingRules: ReturnType<typeof vi.fn>;
   let interaction: ConsumerInteraction;
   let pact: ConsumerPact;
-  let cleanupFn: ReturnType<typeof vi.fn>;
+  let cleanupFn: Mock<() => void>;
 
   beforeEach(() => {
     withStatus = vi.fn();

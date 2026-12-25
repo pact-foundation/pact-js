@@ -13,12 +13,14 @@ export default defineConfig({
     testTimeout: 120000,
     pool: 'forks',
     sequence: { concurrent: false },
-    deps: {
-      // graphql-http's ESM build imports graphql natively (Node.js CJS path),
-      // while provider.ts uses graphql via Vite (ESM path), causing a cross-realm
-      // GraphQLSchema error. Inlining graphql-http forces it through Vite so both
-      // resolve to the same graphql/index.mjs instance.
-      inline: ['graphql-http'],
+    server: {
+      deps: {
+        // graphql-http's ESM build imports graphql natively (Node.js CJS path),
+        // while provider.ts uses graphql via Vite (ESM path), causing a cross-realm
+        // GraphQLSchema error. Inlining graphql-http forces it through Vite so both
+        // resolve to the same graphql/index.mjs instance.
+        inline: ['graphql-http'],
+      },
     },
     include: [
       'v2/e2e/test/provider.spec.ts',

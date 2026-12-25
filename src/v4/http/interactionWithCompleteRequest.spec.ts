@@ -2,7 +2,7 @@ import type {
   ConsumerInteraction,
   ConsumerPact,
 } from '@pact-foundation/pact-core';
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
 import { InteractionWithCompleteRequest } from './interactionWithCompleteRequest';
 import { InteractionWithRequest } from './interactionWithRequest';
 import { UnconfiguredInteraction } from './unconfiguredInteraction';
@@ -20,7 +20,7 @@ describe('InteractionWithCompleteRequest', () => {
   let withResponseMatchingRules: ReturnType<typeof vi.fn>;
   let interaction: ConsumerInteraction;
   let pact: ConsumerPact;
-  let cleanupFn: ReturnType<typeof vi.fn>;
+  let cleanupFn: Mock<() => void>;
   const baseOpts: PactV4Options = { consumer: 'A', provider: 'B' };
 
   beforeEach(() => {
