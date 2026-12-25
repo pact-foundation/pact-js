@@ -126,14 +126,14 @@
     "@types/nock": "11.1.0",
     "@types/node": "26.6.12",
     "@types/stack-utils": "2.0.3",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "5.1.2",
     "commit-and-tag-version": "13.6.2",
     "copyfiles": "2.4.1",
     "nock": "15.0.7",
     "rimraf": "6.1.6",
     "typedoc": "0.28.20",
     "typescript": "6.0.3",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
