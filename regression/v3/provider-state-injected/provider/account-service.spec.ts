@@ -13,9 +13,9 @@ const LOG_LEVEL = process.env.LOG_LEVEL || 'WARN';
 describe('Account Service', () => {
   let server: ReturnType<typeof accountService.listen>;
   beforeAll(() => (server = accountService.listen(8083)));
-  afterAll((done) => {
+  afterAll(async () => {
     console.log('closing server!');
-    server.close(done);
+    await new Promise((resolve) => server.close(resolve));
   });
 
   it('validates the expectations of Transaction Service', () => {
