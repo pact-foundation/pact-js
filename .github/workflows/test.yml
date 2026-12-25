@@ -35,8 +35,7 @@ jobs:
     needs:
       - test
       - test-alpine
-      - lint
-      - format
+      - check
       - examples
       - regression
 
@@ -48,8 +47,8 @@ jobs:
           || contains(needs.*.result, 'cancelled')
           || contains(needs.*.result, 'skipped')
 
-  lint:
-    name: Lint
+  check:
+    name: Lint and format
     runs-on: ubuntu-latest
 
     steps:
@@ -64,24 +63,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
-
-  format:
-    name: Format
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Node.JS
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          cache: npm
-
-      - run: npm ci
-      - run: npm run format
+      - name: Check formatting and lint
+        run: npm run check
 
   regression:
     name: Run regression suite
@@ -117,13 +100,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Ubuntu covers every supported Node version. Each other platform runs
+        # once, to check its native pact-core package.
+        os: [ubuntu-latest]
         node-version: [22, 24, 26]
-        os:
-          - macos-26-intel
-          - macos-latest
-          - ubuntu-24.04-arm
-          - ubuntu-latest
-          - windows-latest
+        include:
+          - os: windows-latest
+            node-version: 22
+          - os: ubuntu-24.04-arm
+            node-version: 24
+          - os: macos-latest
+            node-version: 26
+          # Skipped on pull requests: the fallback matches an existing Ubuntu
+          # entry, so it adds no job.
+          - os: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'macos-26-intel' }}
+            node-version: 22
           # - windows-11-arm  # Disable until pact-js-core supports it
 
     steps:
@@ -141,33 +132,22 @@ jobs:
         shell: bash
 
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        if: matrix.node-version == env.STABLE_NODE_VERSION
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == env.STABLE_NODE_VERSION
         with:
           report_type: coverage
           token: ${{ secrets.CODECOV_TOKEN }}
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        if: always() && matrix.node-version == env.STABLE_NODE_VERSION
+        if: always() && matrix.os == 'ubuntu-latest' && matrix.node-version == env.STABLE_NODE_VERSION
         with:
           report_type: test_results
           token: ${{ secrets.CODECOV_TOKEN }}
 
-
-
-
-
   test-alpine:
-    name: >-
-      Test Alpine
-      with Node ${{ matrix.node-version }}
+    name: Test Alpine with Node 24
 
     runs-on: ubuntu-latest
     container:
-      image: node:${{ matrix.node-version }}-alpine
-
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version: [22, 24, 26]
+      image: node:24-alpine
 
     steps:
       - name: Checkout
