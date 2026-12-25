@@ -4,5 +4,30 @@
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "rebaseWhen": "conflicted",
-  "automerge": true
+  "automerge": true,
+  "packageRules": [
+    {
+      "description": "Later versions are ESM only, which breaks Jest users on CommonJS (#1858, #1915)",
+      "matchPackageNames": ["chalk"],
+      "allowedVersions": "<5"
+    },
+    {
+      "description": "Later versions are ESM only, which breaks Jest users on CommonJS (#1858, #1915)",
+      "matchPackageNames": ["https-proxy-agent"],
+      "allowedVersions": "<8"
+    },
+    {
+      "description": "Apollo Client 2 supports graphql up to v15",
+      "matchFileNames": ["regression/package.json"],
+      "matchPackageNames": ["graphql"],
+      "allowedVersions": "<16"
+    },
+    {
+      "description": "Alpine tests run the oldest supported Node.js version",
+      "matchFileNames": [".github/workflows/test.yml"],
+      "matchPackageNames": ["node"],
+      "matchDatasources": ["docker"],
+      "allowedVersions": "<23"
+    }
+  ]
 }
