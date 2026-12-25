@@ -36,6 +36,7 @@ function download(url, dest) {
   return new Promise((resolve, reject) => {
     get(url, (res) => {
       if (res.statusCode === 301 || res.statusCode === 302) {
+        res.resume();
         download(res.headers.location, dest).then(resolve, reject);
         return;
       }
