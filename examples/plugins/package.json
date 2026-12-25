@@ -11,16 +11,16 @@
     "install-plugin": "pact-plugin-cli -y install https://github.com/mefellows/pact-matt-plugin/releases/download/v0.1.1/pact-matt-plugin-linux-x86_64.gz.sha256 || true"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "devDependencies": {
     "@pact-foundation/pact": "file:../..",
     "@pact-foundation/pact-cli": "^18.0.0",
     "@types/express": "^5.0.0",
-    "@types/node": "^20.0.0",
-    "axios": "^1.12.0",
+    "@types/node": "^22.0.0",
+    "axios": "^1.22.0",
     "express": "^5.1.0",
     "typescript": "^6.0.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   }
 }
