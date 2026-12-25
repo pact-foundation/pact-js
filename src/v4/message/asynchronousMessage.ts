@@ -37,9 +37,7 @@ type Message = {
 };
 
 type InteractionType =
-  | 'Asynchronous/Messages'
-  | 'Synchronous/Messages'
-  | 'Synchronous/HTTP';
+  'Asynchronous/Messages' | 'Synchronous/Messages' | 'Synchronous/HTTP';
 
 type ReifiedMessage = {
   contents: {

@@ -122,20 +122,21 @@ describe('Verifier', () => {
     it.each([
       { label: 'omitted pactUrls', pactUrls: undefined },
       { label: 'empty pactUrls', pactUrls: [] },
-    ])('rejects $label without a broker before running verification', async ({
-      pactUrls,
-    }) => {
-      vi.stubEnv('PACT_BROKER_BASE_URL', undefined);
-      const verifyPacts = vi
-        .spyOn(serviceFactory, 'verifyPacts')
-        .mockResolvedValue('done');
-      v = new Verifier({ ...opts, pactUrls });
+    ])(
+      'rejects $label without a broker before running verification',
+      async ({ pactUrls }) => {
+        vi.stubEnv('PACT_BROKER_BASE_URL', undefined);
+        const verifyPacts = vi
+          .spyOn(serviceFactory, 'verifyPacts')
+          .mockResolvedValue('done');
+        v = new Verifier({ ...opts, pactUrls });
 
-      await expect(v.verifyProvider()).rejects.toThrow(
-        'pactUrls or pactBrokerUrl',
-      );
-      expect(verifyPacts).not.toHaveBeenCalled();
-    });
+        await expect(v.verifyProvider()).rejects.toThrow(
+          'pactUrls or pactBrokerUrl',
+        );
+        expect(verifyPacts).not.toHaveBeenCalled();
+      },
+    );
 
     it('accepts a broker source supplied through the environment', async () => {
       vi.stubEnv('PACT_BROKER_BASE_URL', 'https://broker.example.test');
