@@ -1,9 +1,10 @@
 {
+  "files": { "includes": ["**", "!**/*.md", "!**/*.svg", "!**/*.yml"] },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "formatter": {
