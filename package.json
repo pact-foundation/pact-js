@@ -131,7 +131,6 @@
     "copyfiles": "2.4.1",
     "nock": "15.0.7",
     "rimraf": "6.1.6",
-    "typedoc": "0.28.20",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
