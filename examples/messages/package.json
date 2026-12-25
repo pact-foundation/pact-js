@@ -9,12 +9,12 @@
     "test:provider": "vitest run provider.test.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "devDependencies": {
     "@pact-foundation/pact": "file:../..",
-    "@types/node": "^20.0.0",
+    "@types/node": "^22.0.0",
     "typescript": "^6.0.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   }
 }
