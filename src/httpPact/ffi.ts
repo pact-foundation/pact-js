@@ -6,7 +6,11 @@ import type {
   RequestOptions,
   ResponseOptions,
 } from '../dsl/interaction';
-import { type MatcherV2, matcherValueOrString } from '../dsl/matchers';
+import {
+  isMatcher,
+  type MatcherV2,
+  matcherValueOrString,
+} from '../dsl/matchers';
 
 enum InteractionPart {
   REQUEST = 1,
@@ -23,7 +27,10 @@ export const contentTypeFromHeaders = (
   let contentType: string | MatcherV2<string> = defaultContentType;
   for (const [k, v] of Object.entries(headers ?? {})) {
     if (`${k}`.toLowerCase() === CONTENT_TYPE_HEADER) {
-      contentType = matcherValueOrString(v);
+      const headerValue = Array.isArray(v) ? v[0] : v;
+      contentType = matcherValueOrString(
+        isMatcher(headerValue) ? headerValue.getValue() : headerValue,
+      );
     }
   }
 
