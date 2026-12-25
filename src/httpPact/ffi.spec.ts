@@ -1,6 +1,12 @@
 import type { ConsumerInteraction } from '@pact-foundation/pact-core';
 import { vi } from 'vitest';
-import { contentTypeFromHeaders, setQuery } from './ffi';
+import { regex } from '../dsl/matchers';
+import {
+  contentTypeFromHeaders,
+  setQuery,
+  setRequestDetails,
+  setResponseDetails,
+} from './ffi';
 
 describe('Pact FFI', () => {
   describe('#contentTypeFromHeaders', () => {
@@ -15,12 +21,78 @@ describe('Pact FFI', () => {
       });
     });
 
+    describe('when the content-type header is a matcher', () => {
+      const matcher = regex({
+        generate: 'application/json',
+        matcher: '^application/json(;\\s?charset=[\\w-]+)?$',
+      });
+
+      it('uses the example value of the matcher', () => {
+        expect(
+          contentTypeFromHeaders({ 'Content-Type': matcher }, 'text/plain'),
+        ).toBe('application/json');
+      });
+
+      it('uses the first value when the header is an array', () => {
+        expect(
+          contentTypeFromHeaders({ 'Content-Type': [matcher] }, 'text/plain'),
+        ).toBe('application/json');
+      });
+    });
+
     describe(`when the no content-type header is set`, () => {
       it('uses a default', () => {
         expect(contentTypeFromHeaders({}, 'application/json')).toBe(
           'application/json',
         );
       });
+    });
+  });
+
+  describe('with a content-type header matcher and a body', () => {
+    const headers = {
+      'Content-Type': regex({
+        generate: 'application/json',
+        matcher: '^application/json(;\\s?charset=[\\w-]+)?$',
+      }),
+    };
+    const body = { foo: 'bar' };
+
+    it('sets the request body with the example content type', () => {
+      const withRequestBody = vi.fn();
+      const interaction = {
+        withRequest: vi.fn(),
+        withRequestBody,
+        withRequestHeader: vi.fn(),
+      } as unknown as ConsumerInteraction;
+
+      setRequestDetails(interaction, {
+        method: 'POST',
+        path: '/',
+        headers,
+        body,
+      });
+
+      expect(withRequestBody).toHaveBeenCalledWith(
+        JSON.stringify(body),
+        'application/json',
+      );
+    });
+
+    it('sets the response body with the example content type', () => {
+      const withResponseBody = vi.fn();
+      const interaction = {
+        withStatus: vi.fn(),
+        withResponseBody,
+        withResponseHeader: vi.fn(),
+      } as unknown as ConsumerInteraction;
+
+      setResponseDetails(interaction, { status: 200, headers, body });
+
+      expect(withResponseBody).toHaveBeenCalledWith(
+        JSON.stringify(body),
+        'application/json',
+      );
     });
   });
 
