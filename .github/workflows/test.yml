@@ -101,16 +101,16 @@ jobs:
       fail-fast: false
       matrix:
         # Ubuntu covers every supported Node version. Each other platform runs
-        # once, to check its native pact-core package.
+        # the oldest, to check its native pact-core package.
         os: [ubuntu-latest]
         node-version: [22, 24, 26]
         include:
           - os: windows-latest
             node-version: 22
           - os: ubuntu-24.04-arm
-            node-version: 24
+            node-version: 22
           - os: macos-latest
-            node-version: 26
+            node-version: 22
           # Skipped on pull requests: the fallback matches an existing Ubuntu
           # entry, so it adds no job.
           - os: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'macos-26-intel' }}
@@ -143,11 +143,11 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
   test-alpine:
-    name: Test Alpine with Node 24
+    name: Test Alpine with Node 22
 
     runs-on: ubuntu-latest
     container:
-      image: node:24-alpine
+      image: node:22-alpine
 
     steps:
       - name: Checkout
