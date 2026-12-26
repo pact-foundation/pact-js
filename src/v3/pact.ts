@@ -40,6 +40,10 @@ const readBinaryData = (file: string): Buffer => {
   }
 };
 
+// `false` and `0` are valid JSON bodies, so a truthiness check is not enough
+const hasBody = (body: unknown): boolean =>
+  body !== undefined && body !== null && body !== '';
+
 export class PactV3 {
   private opts: PactV3Options;
 
@@ -114,7 +118,7 @@ export class PactV3 {
   }
 
   public withRequest(req: V3Request): PactV3 {
-    if (req.body) {
+    if (hasBody(req.body)) {
       this.interaction.withRequestBody(
         matcherValueOrString(req.body),
         req.contentType ||
@@ -202,7 +206,7 @@ export class PactV3 {
 
   public willRespondWith(res: V3Response): PactV3 {
     setResponseDetails(this.interaction, res);
-    if (res.body) {
+    if (hasBody(res.body)) {
       this.interaction.withResponseBody(
         matcherValueOrString(res.body),
         res.contentType ||
