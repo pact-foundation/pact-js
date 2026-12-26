@@ -53,4 +53,6 @@ body: new XmlBuilder("1.0", "UTF-8", "ns1:projects").build((el) => {
 })
 ```
 
+The last argument of `eachLike` sets the number of `examples` in the generated body, and the `min` and `max` number of elements the matching rule accepts. Without `examples`, the body has `min` elements, or one if `min` is not set.
+
 For a more detailed example, see the todo-consumer project, specifically [consumer.test.ts](https://github.com/pact-foundation/pact-js/blob/master/examples/xml/consumer.test.ts) in the examples folder.
