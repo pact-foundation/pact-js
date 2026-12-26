@@ -37,6 +37,30 @@ describe('xml builder', () => {
       });
     });
 
+    it.each([
+      [undefined, { examples: 1 }],
+      [{ examples: 3 }, { examples: 3 }],
+      [{ min: 2 }, { min: 2, examples: 2 }],
+      [{ min: 0 }, { min: 0, examples: 1 }],
+      [{ max: 4 }, { max: 4, examples: 1 }],
+      [
+        { min: 2, max: 5, examples: 3 },
+        { min: 2, max: 5, examples: 3 },
+      ],
+    ])('passes the eachLike options %j to the matcher', (options, expected) => {
+      const body = new XmlBuilder('1.0', 'UTF-8', 'catalogue').build((el) => {
+        el.eachLike('book', new Map(), undefined, options);
+      });
+
+      expect(JSON.parse(body).root.children).toEqual([
+        {
+          'pact:matcher:type': 'type',
+          value: { name: 'book', attributes: {}, children: [] },
+          ...expected,
+        },
+      ]);
+    });
+
     it('includes the attributes given as a plain object', () => {
       const attributes = {
         id: MatchersV3.integer(1),
