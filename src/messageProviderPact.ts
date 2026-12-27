@@ -35,6 +35,12 @@ const hasMetadata = (
 ): o is MessageFromProviderWithMetadata =>
   Boolean((o as MessageFromProviderWithMetadata).__pactMessageMetadata);
 
+const getContentType = (metadata: Record<string, string>): string | undefined =>
+  Object.entries(metadata).find(([key]) => /^content-?type$/i.test(key))?.[1];
+
+const isJsonContentType = (contentType: string): boolean =>
+  /[/+]json\b/i.test(contentType);
+
 export const providerWithMetadata =
   (
     provider: MessageProvider,
@@ -130,7 +136,20 @@ export class MessageProviderPact {
             res.header('Pact-Message-Metadata', metadata);
             res.header('PACT_MESSAGE_METADATA', metadata);
 
-            return res.json(messageFromHandler.message);
+            const { message: contents } = messageFromHandler;
+            const contentType = getContentType(
+              messageFromHandler.__pactMessageMetadata,
+            );
+            if (
+              contentType &&
+              !isJsonContentType(contentType) &&
+              (typeof contents === 'string' || Buffer.isBuffer(contents))
+            ) {
+              // Not JSON: send the message as is, with its own content type
+              return res.header('Content-Type', contentType).send(contents);
+            }
+
+            return res.json(contents);
           }
           return res.json(messageFromHandler);
         })
@@ -145,7 +164,7 @@ export class MessageProviderPact {
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
     app.use((_req, res, next) => {
-      // TODO: this seems to override the metadata for content-type
+      // Default, overridden when the message metadata has a non-JSON content type
       res.header('Content-Type', 'application/json; charset=utf-8');
       next();
     });
