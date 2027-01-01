@@ -17,7 +17,7 @@
     "axios": "1.22.0",
     "cors": "2.8.6",
     "express": "5.3.0",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "form-data": "4.0.7",
     "graphql": "15.11.0",
     "graphql-http": "1.23.3",
