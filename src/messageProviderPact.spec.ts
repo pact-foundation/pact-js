@@ -1,4 +1,7 @@
+import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
 import express from 'express';
 import type { Message } from './dsl/message';
 import {
@@ -242,6 +245,62 @@ describe('MessageProvider', () => {
         // biome-ignore lint/suspicious/noExplicitAny: accessing private method for test coverage
         (provider as any).setupProxyApplication.bind(provider);
       expect(setupProxyApplication().listen).toBeTypeOf('function');
+    });
+  });
+
+  describe('#verify with a content type in the message metadata', () => {
+    let dir: string;
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'message-provider-pact-'));
+    });
+
+    afterEach(() => {
+      fs.rmSync(dir, { recursive: true, force: true });
+    });
+
+    const verify = (
+      contentType: string,
+      expected: unknown,
+      actual: unknown,
+    ) => {
+      const pactFile = path.join(dir, 'pact.json');
+      const metadata = { contentType };
+      fs.writeFileSync(
+        pactFile,
+        JSON.stringify({
+          consumer: { name: 'myconsumer' },
+          provider: { name: 'myprovider' },
+          messages: [
+            { description: 'a message', contents: expected, metadata },
+          ],
+          metadata: { pactSpecification: { version: '3.0.0' } },
+        }),
+      );
+
+      return new MessageProviderPact({
+        logLevel: 'error',
+        messageProviders: {
+          'a message': providerWithMetadata(() => actual, metadata),
+        },
+        pactUrls: [pactFile],
+        provider: 'myprovider',
+      }).verify();
+    };
+
+    it.each([
+      ['application/xml', '<a><b>1</b></a>', '<a><b>1</b></a>'],
+      ['text/plain', 'hello', 'hello'],
+      ['application/octet-stream', 'hello', Buffer.from('hello')],
+      ['application/json', { a: 1 }, { a: 1 }],
+    ])('verifies a matching %s message', async (type, expected, actual) => {
+      await verify(type, expected, actual);
+    });
+
+    it('fails when the XML does not match', async () => {
+      await expect(
+        verify('application/xml', '<a><b>1</b></a>', '<a><b>2</b></a>'),
+      ).rejects.toThrow();
     });
   });
 });
