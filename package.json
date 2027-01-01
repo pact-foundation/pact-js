@@ -130,7 +130,7 @@
     "commit-and-tag-version": "13.6.2",
     "copyfiles": "2.4.1",
     "nock": "15.0.7",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
