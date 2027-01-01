@@ -143,4 +143,40 @@ describe('PactV3', () => {
       );
     });
   });
+
+  describe('JSON bodies', () => {
+    const setup = () => {
+      const interaction = {
+        withRequest: vi.fn(),
+        withRequestBody: vi.fn(),
+        withResponseBody: vi.fn(),
+        withStatus: vi.fn(),
+      };
+      const p = new PactV3({ consumer: 'A', provider: 'B' });
+      // @ts-expect-error: accessing private field for testing
+      p.interaction = interaction;
+      return { p, interaction };
+    };
+
+    it.each([[false], [0], [true], [1]])('sets the body %j', (body) => {
+      const { p, interaction } = setup();
+
+      p.withRequest({ method: 'POST', path: '/', body });
+      p.willRespondWith({ status: 200, body });
+
+      const expected = [JSON.stringify(body), 'application/json'];
+      expect(interaction.withRequestBody.mock.calls).toEqual([expected]);
+      expect(interaction.withResponseBody.mock.calls).toEqual([expected]);
+    });
+
+    it.each([[undefined], [null], ['']])('sets no body for %j', (body) => {
+      const { p, interaction } = setup();
+
+      p.withRequest({ method: 'POST', path: '/', body });
+      p.willRespondWith({ status: 200, body });
+
+      expect(interaction.withRequestBody).not.toHaveBeenCalled();
+      expect(interaction.withResponseBody).not.toHaveBeenCalled();
+    });
+  });
 });
