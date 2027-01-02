@@ -78,14 +78,16 @@ export class XmlElement extends XmlNode {
     name: string,
     attributes: XmlAttributes,
     cb?: XmlCallback,
-    options: EachLikeOptions = { examples: 1 },
+    options: EachLikeOptions = {},
   ): XmlElement {
     const el = new XmlElement(name).setAttributes(attributes);
     modifyElementWithCallback(el, cb);
     this.children.push({
       'pact:matcher:type': 'type',
       value: el,
-      examples: options.examples,
+      min: options.min,
+      max: options.max,
+      examples: options.examples ?? Math.max(options.min ?? 1, 1),
     });
 
     return this;
